@@ -6,15 +6,14 @@
 int main() {
     // se::Document docs{"data/pets.csv", "Cat and milk", "The cat drinks milk"};
     // std::cout << docs.get_filename() << " " << docs.title_;
+    for (const std::string ext : {"data/pets.csv", "data/pets.json", "data/pets.xlsx", "data/pets.pdf"}) {
     try {
-        auto reader = se::create_reader("data/pets.json");
-        for (const auto& doc : reader->read("data/pets.json")) {
-            std::cout << doc.get_filename() << " | " << doc.title_ << " | " << doc.content_ << "\n";
+        for (const auto& doc : se::create_reader(ext)->read(ext)) {
+            std::cout << doc.get_filename() << " " << doc.title_ << " " << doc.content_ << "\n";
         }
-        se::create_reader("data/pets.pdf"); 
     } catch (const std::exception& e) {
-        std::cerr << "error: " << e.what() << "\n";
-        return 1;
+        std::cerr << ext << "\n";
+    }
     }
     return 0;
 }

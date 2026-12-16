@@ -1,10 +1,7 @@
 #pragma once
-#include <string>
 #include <vector>
-#include <memory>
 #include <filesystem>
 #include <fstream>
-#include <stdexcept>
 #include "se/document.hpp"
 namespace se{
     class JsonReader: public DocumentReader {

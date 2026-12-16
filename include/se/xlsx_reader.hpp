@@ -1,7 +1,6 @@
 #pragma once
 #include <string>
 #include <vector>
-#include <memory>
 #include <filesystem>
 #include "se/document.hpp"
 namespace se{

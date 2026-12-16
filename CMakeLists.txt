@@ -8,11 +8,23 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_library(searcheng
     src/document.cpp
     src/formats.cpp
-    src/json_reader.cpp)
+    src/json_reader.cpp
+    src/csv_reader.cpp
+    src/xlsx_reader.cpp)
 include(FetchContent)
+if(POLICY CMP0135)
+    cmake_policy(SET CMP0135 NEW)
+endif()
 FetchContent_Declare(json URL https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz)
 FetchContent_MakeAvailable(json)
 target_link_libraries(searcheng PRIVATE nlohmann_json::nlohmann_json)
+set(CMAKE_POLICY_VERSION_MINIMUM 3.10)
+FetchContent_Declare(OpenXLSX GIT_REPOSITORY https://github.com/troldal/OpenXLSX.git GIT_SHALLOW TRUE)
+set(OPENXLSX_CREATE_DOCS    OFF CACHE BOOL "" FORCE)
+set(OPENXLSX_BUILD_SAMPLES  OFF CACHE BOOL "" FORCE)
+set(OPENXLSX_BUILD_TESTS    OFF CACHE BOOL "" FORCE)
+FetchContent_MakeAvailable(OpenXLSX)
+target_link_libraries(searcheng PRIVATE OpenXLSX::OpenXLSX)
 target_compile_options(searcheng PRIVATE -Wall -Wextra)
 target_include_directories(searcheng PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
