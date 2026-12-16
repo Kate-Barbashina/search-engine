@@ -10,7 +10,8 @@ add_library(searcheng
     src/formats.cpp
     src/json_reader.cpp
     src/csv_reader.cpp
-    src/xlsx_reader.cpp)
+    src/xlsx_reader.cpp
+    src/tokenizer.cpp)
 include(FetchContent)
 if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)

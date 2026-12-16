@@ -2,6 +2,7 @@
 #include <filesystem>
 #include <string>
 #include <stdexcept>
+#include <vector>
 #include <algorithm>
 #include "se/csv_reader.hpp"
 namespace se {
