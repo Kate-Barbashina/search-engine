@@ -6,10 +6,13 @@
 #include "se/csv_reader.hpp"
 #include "se/tokenizer.hpp"
 #include "se/relevancy_search.hpp"
+#include "se/spellchecker.hpp"
 
 void print_out(const std::vector<se::Document>& docs, const std::string& strr, std::size_t top) {
     std::vector<std::string> no_dupes = se::remove_dupes(se::tokenize(strr));
-    std::vector<se::Relevance> results = se::rel_search(docs, no_dupes);
+    se::Spellcheck splch(docs);
+    std::vector<std::string> neew_quar = se::cout_query(std::cout, splch, strr);
+    std::vector<se::Relevance> results = se::rel_search(docs, neew_quar);
     se::topping(results, top);
 
     std::cout << "запрос " << strr << " - токены: ";
@@ -26,7 +29,7 @@ void print_out(const std::vector<se::Document>& docs, const std::string& strr, s
             if (i > 0) {
                 std::cout << ", ";
             }
-            std::cout << no_dupes[i] << " : " << el.token_sum[i];
+            std::cout << neew_quar[i] << " : " << el.token_sum[i];
         }
         std::cout << " " << doc.get_filename() << " - " << doc.title_ << ": ";
         std::cout << "total " << el.total_sum << " of " << el.token_cnt << "\n";

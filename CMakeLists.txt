@@ -12,7 +12,8 @@ add_library(searcheng
     src/csv_reader.cpp
     src/xlsx_reader.cpp
     src/tokenizer.cpp
-    src/relevancy_search.cpp)
+    src/relevancy_search.cpp
+    src/spellchecker.cpp)
 include(FetchContent)
 if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)
@@ -27,6 +28,9 @@ set(OPENXLSX_BUILD_SAMPLES  OFF CACHE BOOL "" FORCE)
 set(OPENXLSX_BUILD_TESTS    OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(OpenXLSX)
 target_link_libraries(searcheng PRIVATE OpenXLSX::OpenXLSX)
+FetchContent_Declare(rapidfuzz GIT_REPOSITORY https://github.com/rapidfuzz/rapidfuzz-cpp.git GIT_TAG main GIT_SHALLOW TRUE)
+FetchContent_MakeAvailable(rapidfuzz)
+target_link_libraries(searcheng PRIVATE rapidfuzz::rapidfuzz)
 target_compile_options(searcheng PRIVATE -Wall -Wextra)
 target_include_directories(searcheng PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
