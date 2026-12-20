@@ -13,7 +13,8 @@ add_library(searcheng
     src/xlsx_reader.cpp
     src/tokenizer.cpp
     src/relevancy_search.cpp
-    src/spellchecker.cpp)
+    src/spellchecker.cpp
+    src/print_outs.cpp)
 include(FetchContent)
 if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)
