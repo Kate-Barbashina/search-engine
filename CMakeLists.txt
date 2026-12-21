@@ -36,3 +36,5 @@ target_compile_options(searcheng PRIVATE -Wall -Wextra)
 target_include_directories(searcheng PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 add_subdirectory(apps) 
+enable_testing()
+add_subdirectory(tests)

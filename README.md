@@ -45,3 +45,11 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build 
 ./build/apps/search --docs data/pets.csv data/pets.json data/pets.xlsx --query "cat milk" --top 2 
 ```
+
+**юнит-тесты** \
+Юнит-тесты лежат в папке tests, реализованы с помощью assert, всего 5 тестов (1 файл на каждый): на форматы, токенизацию, поиск по релевантности, спеллчекер и вывод. Там разобраны разные варианты поведения программы для проверки ее на правильность, все тесты проходят ("100% tests passed out of 5"). 
+```
+cmake -S . -B build-debug -DCMAKE_BUILD_TYPE=Debug
+cmake --build build-debug
+ctest --test-dir build-debug --output-on-failure
+```
