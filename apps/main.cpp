@@ -4,10 +4,6 @@
 #include <vector>
 #include "se/document.hpp"
 #include "se/formats.hpp"
-#include "se/json_reader.hpp"
-#include "se/xlsx_reader.hpp"
-#include "se/csv_reader.hpp"
-#include "se/tokenizer.hpp"
 #include "se/relevancy_search.hpp"
 #include "se/spellchecker.hpp"
 #include "se/print_outs.hpp"

@@ -1,4 +1,3 @@
-#include <iostream>
 #include <filesystem>
 #include <stdexcept>
 #include "se/document.hpp"
